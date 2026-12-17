@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Terravein — 恵みの雨</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #frame { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 50% 50%; }
+  #scene { display: block; width: 1600px; height: 900px; image-rendering: pixelated; }
+</style>
+<link rel="icon" type="image/png" href="./brand/favicon-64.png">
+<link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./day.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="scene" width="1600" height="900"></canvas>
+  <!-- 昼の画面：夜の画面の上に重ねる（夜は消える） -->
+  <div id="day">
+    <div id="d-plots"></div>
+    <div id="d-exits"></div>
+    <div id="d-tanks"></div>
+    <div id="d-relics" class="glass"></div>
+    <div id="d-parts" class="glass"></div>
+  </div>
+  <!-- 状態カードと看板は昼も夜も出ている -->
+  <div id="d-hud" class="glass">
+    <div class="hud-top"><button id="d-menu-btn" class="dbtn">メニュー</button><div id="d-hud-main"></div><span id="d-help" class="dbtn">?</span></div>
+    <div id="d-hud-goal"></div>
+    <div id="d-hint"></div>
+  </div>
+  <div id="d-menu" class="glass" hidden>
+    <button data-act="help">遊び方</button>
+    <button data-act="settings">設定</button>
+    <div class="note dev" title="使うと自己ベストは記録しません">デバッグ</div>
+    <button class="dev" data-act="parts">全部品を1つずつ追加</button>
+    <button class="dev" data-act="relics" title="押すたびに上位版へ">全レリックを手に入れる</button>
+    <button class="dev" data-act="stage" id="d-menu-stage">ステージを1つ進める</button>
+    <button class="dev" data-act="bonus">大地ボーナス +5%</button>
+    <button class="dev" data-act="reset">すべて最初に戻す</button>
+  </div>
+  <button id="d-sign" class="dbtn">次の層 ▼</button>
+  <!-- 夜の結果（仮のつなぎ。演出は段階4） -->
+  <div id="night-card" class="board" hidden></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
